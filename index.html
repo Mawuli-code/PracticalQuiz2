@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>PS/CSC/22/0108--Practical Quiz</title>
+  <script src="script/aframe.min.js"></script>
+
+  <!-- Billboard component -->
+  <script>
+    AFRAME.registerComponent('billboard', {
+      tick: function () {
+        const cam = document.querySelector('[camera]');
+        if (!cam) return;
+        this.el.object3D.lookAt(cam.object3D.position);
+      }
+    });
+  </script>
+</head>
+
+<body>
+<a-scene
+  background="color: black"
+  renderer="antialias: true; colorManagement: true"
+  vr-mode-ui="enabled: false">
+
+  <!-- ASSETS -->
+  <a-assets>
+    <img id="sun" src="texture/2k_sun.jpg">
+    <img id="mercury" src="texture/2k_mercury.jpg">
+    <img id="venus" src="texture/2k_venus_surface.jpg">
+    <img id="earth" src="texture/2k_earth_daymap.jpg">
+    <img id="moon" src="texture/2k_moon.jpg">
+    <img id="mars" src="texture/2k_mars.jpg">
+    <img id="jupiter" src="texture/2k_jupiter.jpg">
+    <img id="saturn" src="texture/2k_saturn.jpg">
+    <img id="uranus" src="texture/2k_uranus.jpg">
+    <img id="neptune" src="texture/2k_neptune.jpg">
+    <img id="stars" src="texture/2k_stars.jpg">
+    <img id="saturnRing" src="texture/2k_saturn_ring_alpha.png">
+  </a-assets>
+
+  <!-- SKY -->
+  <a-sky src="#stars" rotation="0 -90 0"></a-sky>
+
+  <!-- CAMERA: Lecturer-friendly -->
+  <a-camera position="0 12 45" rotation="-10 0 0" fov="65"></a-camera>
+
+  <!-- LIGHTING -->
+  <a-entity light="type: ambient; intensity: 0.7"></a-entity>
+  <a-entity light="type: point; intensity: 1.2" position="0 20 40"></a-entity>
+
+  <!-- SUN -->
+  <a-entity>
+    <a-sphere radius="2" src="#sun"></a-sphere>
+    <a-text value="Sun" position="0 3 0"
+      color="#FFD700"
+      width="4"
+      scale="3 3 3"
+      material="shader: flat"
+      shader="msdf"
+      align="center"
+      billboard></a-text>
+  </a-entity>
+
+  <!-- ORBITS -->
+  <a-ring radius-inner="2.9" radius-outer="3" rotation="-90 0 0" color="#777"></a-ring>
+  <a-ring radius-inner="4.4" radius-outer="4.5" rotation="-90 0 0" color="#777"></a-ring>
+  <a-ring radius-inner="5.9" radius-outer="6" rotation="-90 0 0" color="#777"></a-ring>
+  <a-ring radius-inner="7.9" radius-outer="8" rotation="-90 0 0" color="#777"></a-ring>
+  <a-ring radius-inner="10.9" radius-outer="11" rotation="-90 0 0" color="#777"></a-ring>
+  <a-ring radius-inner="13.9" radius-outer="14" rotation="-90 0 0" color="#777"></a-ring>
+  <a-ring radius-inner="16.9" radius-outer="17" rotation="-90 0 0" color="#777"></a-ring>
+  <a-ring radius-inner="19.9" radius-outer="20" rotation="-90 0 0" color="#777"></a-ring>
+
+  <!-- MERCURY -->
+  <a-entity animation="property: rotation; to: 0 360 0; dur: 6000; loop: true">
+    <a-sphere radius="0.3" src="#mercury" position="3 0 0"></a-sphere>
+    <a-text value="Mercury" position="3 0.8 0"
+      color="white" width="3" scale="2.5 2.5 2.5"
+      shader="msdf" font="https://cdn.aframe.io/fonts/Roboto-msdf.json"
+      material="shader: flat; alphaTest: 0.5; depthWrite: false"
+      align="center" billboard></a-text>
+  </a-entity>
+
+  <!-- VENUS -->
+  <a-entity animation="property: rotation; to: 0 360 0; dur: 9000; loop: true">
+    <a-sphere radius="0.5" src="#venus" position="4.5 0 0"></a-sphere>
+    <a-text value="Venus" position="4.5 1 0"
+      color="white" width="3" scale="2.5 2.5 2.5"
+      shader="msdf" font="https://cdn.aframe.io/fonts/Roboto-msdf.json"
+      material="shader: flat; alphaTest: 0.5; depthWrite: false"
+      align="center" billboard></a-text>
+  </a-entity>
+
+  <!-- EARTH + MOON -->
+  <a-entity animation="property: rotation; to: 0 360 0; dur: 12000; loop: true">
+    <!-- Earth -->
+    <a-sphere radius="0.55" src="#earth" position="6 0 0"></a-sphere>
+    <a-text value="Earth" position="6 1.2 0"
+      color="white" width="4" scale="3 3 3"
+      shader="msdf" font="https://cdn.aframe.io/fonts/Roboto-msdf.json"
+      material="shader: flat; alphaTest: 0.5; depthWrite: false"
+      align="center" billboard></a-text>
+
+    <!-- Moon orbiting Earth -->
+    <a-entity position="6 0 0" animation="property: rotation; to: 0 360 0; dur: 4000; loop: true">
+      <a-sphere radius="0.15" src="#moon" position="1 0.2 0"></a-sphere>
+      <a-text value="Moon" position="1 0.5 0"
+        color="#ccc" width="3" scale="2.5 2.5 2.5"
+        shader="msdf" font="https://cdn.aframe.io/fonts/Roboto-msdf.json"
+        material="shader: flat; alphaTest: 0.5; depthWrite: false"
+        align="center" billboard></a-text>
+    </a-entity>
+  </a-entity>
+
+  <!-- MARS -->
+  <a-entity animation="property: rotation; to: 0 360 0; dur: 15000; loop: true">
+    <a-sphere radius="0.45" src="#mars" position="8 0 0"></a-sphere>
+    <a-text value="Mars" position="8 1 0"
+      color="white" width="3" scale="2.5 2.5 2.5"
+      shader="msdf" font="https://cdn.aframe.io/fonts/Roboto-msdf.json"
+      material="shader: flat; alphaTest: 0.5; depthWrite: false"
+      align="center" billboard></a-text>
+  </a-entity>
+
+  <!-- JUPITER -->
+  <a-entity animation="property: rotation; to: 0 360 0; dur: 20000; loop: true">
+    <a-sphere radius="1.2" src="#jupiter" position="11 0 0"></a-sphere>
+    <a-text value="Jupiter" position="11 2 0"
+      color="white" width="3" scale="2.5 2.5 2.5"
+      shader="msdf" font="https://cdn.aframe.io/fonts/Roboto-msdf.json"
+      material="shader: flat; alphaTest: 0.5; depthWrite: false"
+      align="center" billboard></a-text>
+  </a-entity>
+
+  <!-- SATURN + RINGS -->
+  <a-entity animation="property: rotation; to: 0 360 0; dur: 24000; loop: true">
+    <a-sphere radius="1" src="#saturn" position="14 0 0"></a-sphere>
+    <a-ring src="#saturnRing"
+            radius-inner="1.2"
+            radius-outer="1.8"
+            rotation="70 0 0"
+            position="14 0 0"
+            material="transparent: true; side: double">
+    </a-ring>
+    <a-text value="Saturn" position="14 1.8 0"
+      color="white" width="3" scale="2.5 2.5 2.5"
+      shader="msdf" font="https://cdn.aframe.io/fonts/Roboto-msdf.json"
+      material="shader: flat; alphaTest: 0.5; depthWrite: false"
+      align="center" billboard></a-text>
+  </a-entity>
+
+  <!-- URANUS -->
+  <a-entity animation="property: rotation; to: 0 360 0; dur: 28000; loop: true">
+    <a-sphere radius="0.8" src="#uranus" position="17 0 0"></a-sphere>
+    <a-text value="Uranus" position="17 1.5 0"
+      color="white" width="3" scale="2.5 2.5 2.5"
+      shader="msdf" font="https://cdn.aframe.io/fonts/Roboto-msdf.json"
+      material="shader: flat; alphaTest: 0.5; depthWrite: false"
+      align="center" billboard></a-text>
+  </a-entity>
+
+  <!-- NEPTUNE -->
+  <a-entity animation="property: rotation; to: 0 360 0; dur: 32000; loop: true">
+    <a-sphere radius="0.75" src="#neptune" position="20 0 0"></a-sphere>
+    <a-text value="Neptune" position="20 1.4 0"
+      color="white" width="3" scale="2.5 2.5 2.5"
+      shader="msdf" font="https://cdn.aframe.io/fonts/Roboto-msdf.json"
+      material="shader: flat; alphaTest: 0.5; depthWrite: false"
+      align="center" billboard></a-text>
+  </a-entity>
+
+</a-scene>
+</body>
+</html>
